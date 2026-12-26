@@ -1,17 +1,14 @@
-# Sasanka Gunasekara: portfolio
+# Sasanka Gunasekara: full stack portfolio
 
-A 3D aircraft flies through the page as you scroll. It turns from a jet into a drawing, separate parts and a cloud of points. Plain files, no build step.
+Plain files, no build step.
 
 | File | Job |
 | --- | --- |
 | `index.html` | All the text |
-| `style.css` | Type and layout |
-| `flight.js` | Scroll scenes: sky colours, aircraft positions, clouds, labels |
-| `aircraft.js` | Builds the aircraft from curves |
-| `vendor/` | three.js |
+| `style.css` | Colours, type, layout and entrances |
+| `motion.js` | Slides sections in and moves the hero machine |
+| `img/` | 3D pictures made for this site in Blender |
 
 **Add your email and LinkedIn:** open `index.html`, find "Add your own details", and follow the note.
 
-**Preview on your computer:** `python -m http.server 8000`, then open http://localhost:8000.
-
-Typefaces: Anybody and Hanken Grotesk. Licences are in `fonts/`.
+Typefaces: Bruno Ace and Poppins. Licences are in `fonts/`.

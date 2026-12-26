@@ -2,80 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sasanka Gunasekara</title>
-<meta name="claude:search" content="Personal portfolio of Sasanka Gunasekara, a software engineering undergraduate working in aviation, AI, full-stack development and UI/UX design. A 3D aircraft flies through the page as the visitor scrolls, turning from a jet into a line drawing, separated parts and a cloud of points. Each scene has its own strong color, from dawn sky to night.">
+<title>Sasanka Gunasekara, full stack engineer</title>
+<meta name="claude:search" content="Portfolio of Sasanka Gunasekara, a full stack engineer. A dark, futuristic page with glowing 3D pictures of a machine made of four layers: screen, API, server and database. It shows what he builds, how he works, his tools and how to contact him, and each section slides in as the visitor scrolls.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Software engineering undergraduate working in aviation, AI, full-stack development and UI/UX design.">
-<meta property="og:title" content="Sasanka Gunasekara">
-<meta property="og:description" content="Aviation, AI, full-stack development and UI/UX design.">
-<meta property="og:image" content="https://demonredox-arch.github.io/cover.jpg">
+<meta name="description" content="Sasanka Gunasekara is a full stack engineer who builds web apps from the interface to the database.">
+<meta property="og:title" content="Sasanka Gunasekara, full stack engineer">
+<meta property="og:description" content="Web apps built from the interface to the database.">
+<meta property="og:image" content="https://demonredox-arch.github.io/img/cover.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="preload" href="fonts/bruno.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#about">Skip to about me</a>
-<div class="sky" aria-hidden="true"></div>
-<h1 id="name"><span>Sasanka</span> <span>Gunasekara</span></h1>
-<canvas id="flight" aria-hidden="true"></canvas>
-<div id="tags" aria-hidden="true"></div>
+<a class="skip" href="#skills">Skip to content</a>
 
-<nav aria-label="Main">
-  <a href="#aviation">Aviation</a><a href="#design">UI/UX</a><a href="#stack">Full stack</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
-</nav>
+<section class="hero" id="top">
+  <header>
+    <a class="logo" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.500h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>Sasanka</a>
+    <nav aria-label="Main"><a href="#skills">Skills</a><a href="#build">What I build</a><a href="#about">About</a><a href="#tools">Tools</a></nav>
+    <a class="box" href="#contact">Contact</a>
+  </header>
+  <p class="ghost" aria-hidden="true">DEV</p>
+  <div class="intro">
+    <h1 class="in left">Full stack engineer, top to bottom</h1>
+    <p class="in left">I’m Sasanka Gunasekara. I design, build and connect every layer of a web app, from the screen to the database.</p>
+    <a class="cta in left" href="#build"><span>See what I build</span></a>
+  </div>
+  <div class="machine" role="img" aria-label="A glowing machine made of four floating layers: a screen, an API board, a server and a database">
+    <div class="layers">
+      <img src="img/hero0.webp" width="1200" height="1200" alt="" style="--n:0"><img src="img/hero1.webp" width="1200" height="1200" alt="" style="--n:1"><img src="img/hero2.webp" width="1200" height="1200" alt="" style="--n:2"><img src="img/hero3.webp" width="1200" height="1200" alt="" style="--n:3">
+    </div>
+    <img class="mirror" src="img/hero.webp" width="1200" height="1200" alt="">
+  </div>
+</section>
 
 <main>
-  <section class="scene hero" id="top"><div class="pin"><div class="copy">
-    <p>I’m a software engineering undergraduate. I design it, build it and teach it to think, with aviation as the place I want it to fly.</p>
-    <p><a class="btn" href="#aviation">Take off</a></p>
-  </div></div></section>
+<section class="wrap" id="skills">
+  <h2 class="in left">Engineered at every layer</h2>
+  <div class="panels">
+    <figure class="in up"><img loading="lazy" src="img/p_front.webp" width="560" height="864" alt="Floating screens showing code and a dashboard"><figcaption><b>Front end</b><span>React, TypeScript, HTML and CSS. Screens that are fast and clear on any device.</span></figcaption></figure>
+    <figure class="in up"><img loading="lazy" src="img/p_back.webp" width="560" height="864" alt="A corridor of servers with blue light trails"><figcaption><b>Back end</b><span>Node.js, Python, C# and PHP. The logic that keeps an app running.</span></figcaption></figure>
+    <figure class="in up"><img loading="lazy" src="img/p_data.webp" width="560" height="864" alt="Stacked discs with pink and blue light rings"><figcaption><b>Databases</b><span>MySQL and MongoDB. Data that is well organised and quick to find.</span></figcaption></figure>
+    <figure class="in up"><img loading="lazy" src="img/p_api.webp" width="560" height="864" alt="Orange and blue glowing cables meeting at one point"><figcaption><b>APIs and AI</b><span>FastAPI, Flask and scikit-learn. Connections between systems, and models that predict.</span></figcaption></figure>
+  </div>
+</section>
 
-  <section class="scene" id="aviation"><div class="pin"><div class="copy">
-    <h2>Aviation is where I’m headed</h2>
-    <p>Aircraft are the most demanding machines people trust every day. I want to build the software that keeps them healthy, understood and in the air.</p>
-  </div></div></section>
+<section class="stats" aria-label="My toolkit in numbers">
+  <dl class="wrap">
+    <div class="in up"><dt>Programming languages</dt><dd data-to="7">7</dd></div>
+    <div class="in up"><dt>Frameworks and runtimes</dt><dd data-to="5">5</dd></div>
+    <div class="in up"><dt>Databases</dt><dd data-to="2">2</dd></div>
+    <div class="in up"><dt>Engineer for all of it</dt><dd data-to="1">1</dd></div>
+  </dl>
+</section>
 
-  <section class="scene" id="design"><div class="pin"><div class="copy">
-    <h2>Every idea starts as a drawing</h2>
-    <p>UI/UX design comes before code. I work out what a person needs to see first, then shape the layout, type and motion around it.</p>
-  </div></div></section>
+<section class="show">
+  <h2 class="in down">Designed and coded by one person</h2>
+  <p class="ghost" aria-hidden="true">CODE</p>
+  <img class="in right" loading="lazy" src="img/laptop.webp" width="1360" height="960" alt="A silver laptop showing code beside a live dashboard">
+  <a class="more in up" href="#about">How I work</a>
+</section>
 
-  <section class="scene" id="stack"><div class="pin"><div class="copy">
-    <h2>Then I build every part</h2>
-    <p>Full stack means I can take it apart and put it back together: React in front, Node.js, Python or .NET behind, and a database holding it all up.</p>
-  </div></div></section>
+<section class="wrap" id="build">
+  <h2 class="in up mid">What I build</h2>
+  <div class="cards">
+    <article class="in up"><div><img loading="lazy" src="img/c_web.webp" width="800" height="608" alt=""></div><h3>Web apps</h3><p>Complete apps and dashboards that people enjoy using.</p><a class="more" href="#contact">Start one</a></article>
+    <article class="in up"><div><img loading="lazy" src="img/c_api.webp" width="800" height="608" alt=""></div><h3>APIs and servers</h3><p>Reliable services that connect your apps and data.</p><a class="more" href="#contact">Start one</a></article>
+    <article class="in up"><div><img loading="lazy" src="img/c_data.webp" width="800" height="608" alt=""></div><h3>Data systems</h3><p>Databases designed to stay tidy and fast as you grow.</p><a class="more" href="#contact">Start one</a></article>
+  </div>
+</section>
 
-  <section class="scene" id="ai"><div class="pin"><div class="copy">
-    <h2>Then I teach it to predict</h2>
-    <p>I train models in Python that find patterns in sensor data, say how sure they are, and explain their answer in plain words.</p>
-  </div></div></section>
+<section class="split" id="about">
+  <div class="text">
+    <h2 class="in left">Code that connects</h2>
+    <p class="in left">I’m a software engineering undergraduate who likes owning the whole product. I sketch the interface first, plan the data behind it, then write the API that joins them.</p>
+    <p class="in left">Working on every layer means fewer gaps between them. I test as I go, and automate checks so each change ships safely.</p>
+    <a class="cta in left" href="https://github.com/demonredox-arch"><span>See my GitHub</span></a>
+  </div>
+  <img class="in right" loading="lazy" src="img/split.webp" width="1040" height="1200" alt="A server glowing in a neon pink and violet data centre">
+</section>
 
-  <section class="scene" id="about"><div class="pin"><div class="copy wide">
-    <h2>One person, the whole aircraft</h2>
-    <p>I like owning a product from the first sketch to the last deploy. I study software engineering, I enjoy hard problems, and I care how things look as much as how they run.</p>
-    <dl>
-      <div><dt>Design</dt><dd>UI/UX, HTML, CSS</dd></div>
-      <div><dt>Interface</dt><dd>React, JavaScript, TypeScript</dd></div>
-      <div><dt>Server</dt><dd>Node.js, C#/.NET, FastAPI, Flask, PHP</dd></div>
-      <div><dt>Data and AI</dt><dd>Python, scikit-learn, SQL, MySQL, MongoDB</dd></div>
-      <div><dt>Also</dt><dd>Java, C++, ESP32, Git, Linux</dd></div>
-    </dl>
-  </div></div></section>
+<section class="tools" id="tools">
+  <h2 class="in up">Tools I work with</h2>
+  <div class="belt"><ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>Flask</li><li>C# .NET</li><li>Java</li><li>C++</li><li>PHP</li><li>MySQL</li><li>MongoDB</li><li>Git</li><li>Linux</li></ul></div>
+</section>
 
-  <section class="scene" id="contact"><div class="pin"><div class="copy">
-    <h2>Where should we fly next?</h2>
-    <p>Tell me about your aviation, AI, web or design idea.</p>
-    <ul>
-      <li><a class="btn" href="https://github.com/demonredox-arch">Find me on GitHub</a></li>
-      <!-- Add your own details, then remove these comment marks:
-      <li><a href="mailto:you@example.com">you@example.com</a></li>
-      <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
-      -->
-      <li><a href="#top">Fly again</a></li>
-    </ul>
-  </div></div></section>
+<section class="contact" id="contact">
+  <div class="card in left">
+    <h2>Let’s build your next app</h2>
+    <p>Have a product, an API or a rough idea? I’d like to hear about it.</p>
+    <!-- Add your own details, then remove these comment marks:
+    <p><a href="mailto:you@example.com">you@example.com</a></p>
+    <p><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></p>
+    -->
+    <a class="cta" href="https://github.com/demonredox-arch"><span>Find me on GitHub</span></a>
+  </div>
+</section>
 </main>
-<script type="module" src="flight.js"></script>
+
+<footer class="wrap">
+  <a class="logo big" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.500h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>Sasanka</a>
+  <nav aria-label="Footer"><a href="#top">Home</a><a href="#skills">Skills</a><a href="#build">What I build</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
+  <p>© 2026 Sasanka Gunasekara</p>
+</footer>
+<script src="motion.js"></script>
 </body>
 </html>
