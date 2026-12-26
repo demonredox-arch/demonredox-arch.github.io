@@ -3,106 +3,79 @@
 <head>
 <meta charset="utf-8">
 <title>Sasanka Gunasekara</title>
-<meta name="claude:search" content="Personal portfolio of Sasanka Gunasekara, a software engineering undergraduate working across aviation, AI, full-stack development and UI/UX design. The first screen is a large blue and brown attitude indicator that banks with the pointer. Below it are an introduction, four areas of work, projects with live demos, a skills list and contact links.">
+<meta name="claude:search" content="Personal portfolio of Sasanka Gunasekara, a software engineering undergraduate working in aviation, AI, full-stack development and UI/UX design. A 3D aircraft flies through the page as the visitor scrolls, turning from a jet into a line drawing, separated parts and a cloud of points. Each scene has its own strong color, from dawn sky to night.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Software engineering undergraduate working across aviation, AI, full-stack development and UI/UX design.">
+<meta name="description" content="Software engineering undergraduate working in aviation, AI, full-stack development and UI/UX design.">
 <meta property="og:title" content="Sasanka Gunasekara">
 <meta property="og:description" content="Aviation, AI, full-stack development and UI/UX design.">
+<meta property="og:image" content="https://demonredox-arch.github.io/cover.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#about">Skip to about me</a>
+<div class="sky" aria-hidden="true"></div>
+<h1 id="name"><span>Sasanka</span> <span>Gunasekara</span></h1>
+<canvas id="flight" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
 
-<header class="hero" id="top">
-  <div class="world" aria-hidden="true">
-    <svg class="ladder" viewBox="-200 -300 400 600">
-      <g stroke="#fff" stroke-width="3" fill="#fff" font-size="19" text-anchor="middle">
-        <path d="M-85-240H85M-45-180H45M-85-120H85M-45-60H45M-45 60H45M-85 120H85M-45 180H45M-85 240H85"/>
-        <g stroke="none"><text x="-108" y="-233">20</text><text x="108" y="-233">20</text><text x="-108" y="-113">10</text><text x="108" y="-113">10</text><text x="-108" y="127">10</text><text x="108" y="127">10</text><text x="-108" y="247">20</text><text x="108" y="247">20</text></g>
-      </g>
-    </svg>
-  </div>
-  <svg class="craft" viewBox="-200 -40 400 80" aria-hidden="true"><path d="M-190-6h110v26h-12V6h-98zM190-6H80v26h12V6h98zM-7-7H7V7H-7z" fill="#ffc62b" stroke="#10202e" stroke-width="3"/></svg>
-  <nav aria-label="Main">
-    <a href="#about">About</a><a href="#sides">What I do</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="sky"><h1>Sasanka Gunasekara</h1></div>
-  <div class="ground">
-    <p>Software engineering undergraduate. I work in aviation technology, AI development, full-stack development and UI/UX design.</p>
-    <p class="acts"><a class="btn" href="#projects">See my projects</a><a href="#contact">Contact me</a></p>
-  </div>
-</header>
+<nav aria-label="Main">
+  <a href="#aviation">Aviation</a><a href="#design">UI/UX</a><a href="#stack">Full stack</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
 
 <main>
-<section id="about" class="about">
-  <h2>About me</h2>
-  <div>
-    <p class="big">I like building the whole thing: the design, the interface, the server, the database and the AI behind it.</p>
-    <p>I’m studying software engineering, and aviation is the field I most want to build for. Aircraft produce a huge amount of data, and I want to turn it into tools that people can read quickly and trust.</p>
-    <p>I also enjoy front-end work, database design and solving problems in creative ways.</p>
-  </div>
-</section>
+  <section class="scene hero" id="top"><div class="pin"><div class="copy">
+    <p>I’m a software engineering undergraduate. I design it, build it and teach it to think, with aviation as the place I want it to fly.</p>
+    <p><a class="btn" href="#aviation">Take off</a></p>
+  </div></div></section>
 
-<section id="sides" class="blue">
-  <h2>What I do</h2>
-  <dl>
-    <div><dt>Aviation technology</dt><dd>Software for aircraft health, such as reading engine sensors and warning before a part fails.</dd></div>
-    <div><dt>AI development</dt><dd>Models in Python that make predictions, show how sure they are and explain the reason.</dd></div>
-    <div><dt>Full-stack development</dt><dd>Complete web apps, from the React screen to the API, server and database.</dd></div>
-    <div><dt>UI/UX design</dt><dd>Clear screens that show what matters first and make the next step obvious.</dd></div>
-  </dl>
-</section>
+  <section class="scene" id="aviation"><div class="pin"><div class="copy">
+    <h2>Aviation is where I’m headed</h2>
+    <p>Aircraft are the most demanding machines people trust every day. I want to build the software that keeps them healthy, understood and in the air.</p>
+  </div></div></section>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <article class="main-project">
-    <a href="engine.html"><img src="img/overview.webp" width="1440" height="1000" alt="Engine health dashboard with a cutaway jet engine, sensor readings and flights left"></a>
-    <div>
-      <h3>Engine health monitor</h3>
-      <p>A dashboard that watches a jet engine, predicts how many flights it has left and helps decide when to repair it. The AI learns from NASA’s simulated engine data.</p>
-      <p class="small">Aviation, AI, full-stack and UI/UX. Built with React, FastAPI, Python, scikit-learn and ESP32.</p>
-      <p class="acts"><a class="btn dark" href="engine-health/index.html">Open the live demo</a><a href="engine.html">Read how it works</a></p>
-    </div>
-  </article>
-  <div class="repos">
-    <article>
-      <a href="https://github.com/demonredox-arch/ShowName"><img loading="lazy" src="img/showname.webp" width="960" height="600" alt="ShowName welcome page with a name field and a Get Greeting button"></a>
-      <h3>ShowName</h3><p>A small web app that takes your name and greets you on a new page. I wrote the Node.js server without a framework.</p>
-      <p class="small">Full-stack. Built with Node.js, JavaScript and CSS.</p><p><a href="https://github.com/demonredox-arch/ShowName">View the code</a></p>
-    </article>
-    <article>
-      <a class="flow" href="https://github.com/demonredox-arch/DevOps" aria-label="DevOps on GitHub"><span>Push to main</span><span>Install</span><span>Run pytest</span></a>
-      <h3>DevOps</h3><p>A Flask app with an automatic pipeline. Each push to GitHub installs the app and runs its test.</p>
-      <p class="small">DevOps. Built with Python, Flask, pytest and GitHub Actions.</p><p><a href="https://github.com/demonredox-arch/DevOps">View the code</a></p>
-    </article>
-  </div>
-</section>
+  <section class="scene" id="design"><div class="pin"><div class="copy">
+    <h2>Every idea starts as a drawing</h2>
+    <p>UI/UX design comes before code. I work out what a person needs to see first, then shape the layout, type and motion around it.</p>
+  </div></div></section>
 
-<section id="skills" class="skills">
-  <h2>Skills</h2>
-  <div class="cols">
-    <div><h3>Front end and design</h3><ul><li>HTML and CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>UI/UX design</li></ul></div>
-    <div><h3>Back end</h3><ul><li>Node.js</li><li>C# and .NET</li><li>Python, FastAPI, Flask</li><li>PHP</li><li>Java and C++</li></ul></div>
-    <div><h3>Data and AI</h3><ul><li>scikit-learn</li><li>pandas and NumPy</li><li>SQL and MySQL</li><li>MongoDB</li><li>Database design</li></ul></div>
-    <div><h3>Tools and hardware</h3><ul><li>Git and GitHub</li><li>GitHub Actions</li><li>Linux</li><li>VS Code</li><li>ESP32</li></ul></div>
-  </div>
-</section>
+  <section class="scene" id="stack"><div class="pin"><div class="copy">
+    <h2>Then I build every part</h2>
+    <p>Full stack means I can take it apart and put it back together: React in front, Node.js, Python or .NET behind, and a database holding it all up.</p>
+  </div></div></section>
+
+  <section class="scene" id="ai"><div class="pin"><div class="copy">
+    <h2>Then I teach it to predict</h2>
+    <p>I train models in Python that find patterns in sensor data, say how sure they are, and explain their answer in plain words.</p>
+  </div></div></section>
+
+  <section class="scene" id="about"><div class="pin"><div class="copy wide">
+    <h2>One person, the whole aircraft</h2>
+    <p>I like owning a product from the first sketch to the last deploy. I study software engineering, I enjoy hard problems, and I care how things look as much as how they run.</p>
+    <dl>
+      <div><dt>Design</dt><dd>UI/UX, HTML, CSS</dd></div>
+      <div><dt>Interface</dt><dd>React, JavaScript, TypeScript</dd></div>
+      <div><dt>Server</dt><dd>Node.js, C#/.NET, FastAPI, Flask, PHP</dd></div>
+      <div><dt>Data and AI</dt><dd>Python, scikit-learn, SQL, MySQL, MongoDB</dd></div>
+      <div><dt>Also</dt><dd>Java, C++, ESP32, Git, Linux</dd></div>
+    </dl>
+  </div></div></section>
+
+  <section class="scene" id="contact"><div class="pin"><div class="copy">
+    <h2>Where should we fly next?</h2>
+    <p>Tell me about your aviation, AI, web or design idea.</p>
+    <ul>
+      <li><a class="btn" href="https://github.com/demonredox-arch">Find me on GitHub</a></li>
+      <!-- Add your own details, then remove these comment marks:
+      <li><a href="mailto:you@example.com">you@example.com</a></li>
+      <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
+      -->
+      <li><a href="#top">Fly again</a></li>
+    </ul>
+  </div></div></section>
 </main>
-
-<footer id="contact">
-  <h2>Let’s build something</h2>
-  <p>I’d like to hear about aviation software, AI, full-stack or interface work.</p>
-  <ul>
-    <li><a class="btn" href="https://github.com/demonredox-arch">Find me on GitHub</a></li>
-    <!-- Add your own details, then remove these comment marks:
-    <li><a href="mailto:you@example.com">you@example.com</a></li>
-    <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
-    -->
-  </ul>
-  <p class="small">Set in B612, the typeface Airbus commissioned for cockpit screens. <a href="#top">Back to top</a></p>
-</footer>
-<script src="app.js"></script>
+<script type="module" src="flight.js"></script>
 </body>
 </html>
