@@ -1,8 +1,20 @@
 {
 const all = (q) => [...document.querySelectorAll(q)];
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = document.documentElement.classList.contains("calm");
 
-// Slide each piece in once. Neighbours follow each other.
+// Buttons that turn the animations on or off, and remember the choice.
+for (const b of all(".motion")) {
+  if (b.closest("footer")) b.textContent = calm ? "Turn animations on" : "Turn animations off";
+  b.addEventListener("click", () => {
+    try { localStorage.setItem("motion", calm ? "on" : "off"); } catch {}
+    const root = document.documentElement;
+    if (calm) scrollTo(0, 0);
+    try { if (localStorage.getItem("motion")) return location.reload(); } catch {}
+    root.classList.toggle("calm"); root.classList.toggle("moving");
+  });
+}
+
+// Slide each piece in. Neighbours follow each other.
 for (const el of all(".in")) {
   const row = [...el.parentElement.children].filter((c) => c.classList.contains("in"));
   el.style.setProperty("--d", row.indexOf(el) * .12 + "s");
@@ -13,9 +25,14 @@ const count = (dd) => {
   requestAnimationFrame(tick);
 };
 const seen = new IntersectionObserver((list) => {
-  for (const e of list) if (e.isIntersecting) {
-    seen.unobserve(e.target);
-    for (const el of e.target.matches(".in") ? [e.target] : e.target.querySelectorAll(".in")) {
+  for (const e of list) {
+    const parts = e.target.matches(".in") ? [e.target] : e.target.querySelectorAll(".in");
+    if (!e.isIntersecting) { // below the screen again: play it next time
+      if (e.boundingClientRect.top > innerHeight) parts.forEach((el) => el.classList.remove("on"));
+      continue;
+    }
+    for (const el of parts) {
+      if (el.classList.contains("on")) continue;
       el.classList.add("on");
       const dd = el.querySelector("[data-to]"); if (dd && !calm) count(dd);
     }

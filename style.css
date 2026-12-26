@@ -3,7 +3,7 @@
 @font-face{font-family:Poppins;src:url(fonts/poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:dark;--night:#02030f;--navy:#0a0c1e;--soft:#b4bacb;--cyan:#00c2d9;--pad:max(22px,calc((100vw - 1280px)/2));--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;background:var(--night)}
+html{background:var(--night)}
 body{color:#fff;font:400 1.0625rem/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.logo,dd,.ghost{font-family:Bruno,Poppins,sans-serif;font-weight:400}
 h1{font-size:clamp(2.1rem,4.1vw,3.9rem);line-height:1.16;text-wrap:balance}
@@ -61,7 +61,7 @@ header nav{display:flex;gap:clamp(1.2rem,3vw,3rem)}header nav a,footer a{color:#
 
 .tools{padding:5.5rem 0;text-align:center;overflow:hidden}.tools h2{font:400 1.2rem Poppins,sans-serif;color:var(--soft);margin-bottom:2.4rem}
 .belt{display:flex;width:max-content}.belt ul{display:flex;flex:none;align-items:center;font:400 clamp(1.4rem,2.4vw,2.1rem) Bruno,sans-serif}.belt li{padding:0 clamp(1.4rem,2.6vw,2.6rem);white-space:nowrap}
-.js .belt{animation:belt 45s linear infinite}.belt:hover{animation-play-state:paused}@keyframes belt{to{transform:translateX(-50%)}}
+.moving .belt{animation:belt 45s linear infinite}.belt:hover{animation-play-state:paused}@keyframes belt{to{transform:translateX(-50%)}}
 
 .contact{min-height:min(100svh,860px);display:flex;align-items:center;padding:4rem var(--pad);background:var(--navy) url(img/city.webp) 70% 50%/cover}
 .card{width:min(100%,540px);padding:clamp(1.8rem,4vw,3.4rem);background:#080a1af2}.card p{color:#d3d8e6;margin-top:1.1rem}.card p a{color:#fff;text-decoration:underline;text-underline-offset:.3em}.card .cta{margin-top:2rem}
@@ -71,12 +71,13 @@ footer{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start;pa
 footer nav{display:grid;grid-template-columns:repeat(3,auto);gap:.6rem clamp(2rem,5vw,5rem)}footer nav a{min-height:36px}
 footer p{grid-column:1/-1;border-top:1px solid #ffffff2e;padding-top:1.6rem;color:var(--soft);font-size:.95rem}
 
-/* Entrances: each piece slides in once, when it reaches the screen */
-.js .in{opacity:0;transition:opacity 1s var(--ease) var(--d,0s),translate 1.2s var(--ease) var(--d,0s)}
-.js .left{translate:-90px 0}.js .right{translate:140px 0}.js .up{translate:0 90px}.js .down{translate:0 -60px}
-.js .in.on{opacity:1;translate:0 0}
-.js .machine{animation:arrive 1.6s var(--ease) both .15s}@keyframes arrive{from{translate:45vw -47%;opacity:0}}
-.js .hero .ghost{animation:fade 1.6s ease both .9s}@keyframes fade{from{opacity:0}}
+/* Entrances: each piece slides in when it reaches the screen */
+.moving{scroll-behavior:smooth}
+.moving .in{opacity:0;transition:opacity 1s var(--ease) var(--d,0s),translate 1.2s var(--ease) var(--d,0s)}
+.moving .left{translate:-90px 0}.moving .right{translate:140px 0}.moving .up{translate:0 90px}.moving .down{translate:0 -60px}
+.moving .in.on{opacity:1;translate:0 0}
+.moving .machine{animation:arrive 1.6s var(--ease) both .15s}@keyframes arrive{from{translate:45vw -47%;opacity:0}}
+.moving .hero .ghost{animation:fade 1.6s ease both .9s}@keyframes fade{from{opacity:0}}
 
 @media(max-width:860px){
   header nav{display:none}
@@ -91,7 +92,24 @@ footer p{grid-column:1/-1;border-top:1px solid #ffffff2e;padding-top:1.6rem;colo
   .cards,.split,footer{grid-template-columns:minmax(0,1fr)}.cards{gap:3rem}
   .split .text{padding:4rem 22px 3rem}
   .contact{align-items:flex-end;min-height:760px;background-size:auto 480px;background-position:80% 0;background-repeat:no-repeat;padding-bottom:22px}
-  .js .left{translate:-40px 0}.js .right{translate:50px 0}.js .panels .up{translate:60px 0}
+  .moving .left{translate:-40px 0}.moving .right{translate:50px 0}.moving .panels .up{translate:60px 0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .in,.js .machine,.js .hero .ghost,.js .belt{opacity:1;translate:none;animation:none;transition:none}.js .machine{translate:0 -47%}.js .belt{width:auto}.js .belt ul{flex:1;flex-wrap:wrap;justify-content:center;row-gap:1rem}.belt ul+ul{display:none}}
-@media(prefers-reduced-motion:reduce) and (max-width:860px){.js .machine{translate:none}}
+
+/* Always-on movement */
+.moving .layers img{animation:float 5.5s ease-in-out calc(1.7s + var(--n)*-.55s) infinite}
+@keyframes float{0%,100%{translate:0 calc(var(--n)*.35%)}50%{translate:0 calc(var(--n)*-1.5%)}}
+.moving .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(34vw 44vh at 74% 56%,#ff4a2570,transparent 72%);animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.15}50%{opacity:.9}}
+.moving .show .ghost{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{translate:-54%}to{translate:-46%}}
+.moving .show{background-size:160% 130%,100% 100%;animation:glow 9s ease-in-out infinite alternate}@keyframes glow{from{background-position:15% 0,0 0}to{background-position:85% 30%,0 0}}
+.moving .cards article.on img{animation:hover 4.5s ease-in-out infinite alternate}.moving .cards article:nth-child(2) img{animation-delay:-1.5s}.moving .cards article:nth-child(3) img{animation-delay:-3s}
+@keyframes hover{from{translate:0 2.5%}to{translate:0 -3.5%}}
+.moving .panels figure.on img{animation:zoom 11s ease-in-out infinite alternate}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
+
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.play{display:none;margin-left:1.5rem;height:56px;padding:0 1.4rem;border:1px solid #ffffff80}.play:hover{background:#fff;color:#02101a}
+.calm .play{display:inline-block}
+footer p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}footer button{text-decoration:underline;text-underline-offset:.3em;min-height:32px}footer button:hover{color:var(--cyan)}
+html:not(.js) .motion{display:none}
+.calm .belt{width:auto}.calm .belt ul{flex:1;flex-wrap:wrap;justify-content:center;row-gap:1rem}
+@media(max-width:860px){.play{margin:.8rem 0 0}.calm .play{display:block}}

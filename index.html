@@ -12,7 +12,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bruno.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+// Animations follow the visitor's system setting until they choose with the button.
+{ let pick = null; try { pick = localStorage.getItem("motion"); } catch {}
+  const calm = pick ? pick === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js", calm ? "calm" : "moving"); }
+</script>
 </head>
 <body>
 <a class="skip" href="#skills">Skip to content</a>
@@ -28,6 +33,7 @@
     <h1 class="in left">Full stack engineer, top to bottom</h1>
     <p class="in left">I’m Sasanka Gunasekara. I design, build and connect every layer of a web app, from the screen to the database.</p>
     <a class="cta in left" href="#build"><span>See what I build</span></a>
+    <button class="play motion" type="button">Play animations</button>
   </div>
   <div class="machine" role="img" aria-label="A glowing machine made of four floating layers: a screen, an API board, a server and a database">
     <div class="layers">
@@ -104,7 +110,7 @@
 <footer class="wrap">
   <a class="logo big" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.500h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>Sasanka</a>
   <nav aria-label="Footer"><a href="#top">Home</a><a href="#skills">Skills</a><a href="#build">What I build</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
-  <p>© 2026 Sasanka Gunasekara</p>
+  <p>© 2026 Sasanka Gunasekara <button class="motion" type="button">Turn animations off</button></p>
 </footer>
 <script src="motion.js"></script>
 </body>
