@@ -3,115 +3,123 @@
 <head>
 <meta charset="utf-8">
 <title>Sasanka Gunasekara, full stack engineer</title>
-<meta name="claude:search" content="Portfolio of Sasanka Gunasekara, a full stack engineer. A dark, futuristic page with glowing 3D pictures of a machine made of four layers: screen, API, server and database. It shows what he builds, how he works, his tools and how to contact him, and each section slides in as the visitor scrolls.">
+<meta name="claude:search" content="Portfolio of Sasanka Gunasekara, a full stack engineer. A dark, cinematic page: his first name in huge white letters across a studio portrait of a character with a retro computer for a head. Six moody photos named after network ports show each layer he builds, and open into colour. It has a full-screen menu, an about section and contact links.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Sasanka Gunasekara is a full stack engineer who builds web apps from the interface to the database.">
+<meta name="theme-color" content="#17191a">
 <meta property="og:title" content="Sasanka Gunasekara, full stack engineer">
 <meta property="og:description" content="Web apps built from the interface to the database.">
 <meta property="og:image" content="https://demonredox-arch.github.io/img/cover.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/bruno.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="style.css?v=5">
 <script>
-// Animations follow the visitor's system setting until they choose with the button.
+// Animations follow the visitor's system setting until they choose with a button.
 { let pick = null; try { pick = localStorage.getItem("motion"); } catch {}
   const calm = pick ? pick === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js", calm ? "calm" : "moving"); }
 </script>
 </head>
 <body>
-<a class="skip" href="#skills">Skip to content</a>
+<a class="skip" href="#build">Skip to content</a>
+<header>
+  <a class="logo" href="#top" aria-label="Sasanka Gunasekara, home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.5h32l-5 7H2zM2 25h32l-5 7H0z"/></svg></a>
+  <button id="open" class="mono" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
 
-<section class="hero" id="top">
-  <header>
-    <a class="logo" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.500h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>Sasanka</a>
-    <nav aria-label="Main"><a href="#skills">Skills</a><a href="#build">What I build</a><a href="#about">About</a><a href="#tools">Tools</a></nav>
-    <a class="box" href="#contact">Contact</a>
-  </header>
-  <p class="ghost" aria-hidden="true">DEV</p>
-  <div class="intro">
-    <h1 class="in left">Full stack engineer, top to bottom</h1>
-    <p class="in left">I’m Sasanka Gunasekara. I design, build and connect every layer of a web app, from the screen to the database.</p>
-    <a class="cta in left" href="#build"><span>See what I build</span></a>
-    <button class="play motion" type="button">Play animations</button>
-  </div>
-  <div class="machine" role="img" aria-label="A glowing machine made of four floating layers: a screen, an API board, a server and a database">
-    <div class="layers">
-      <img src="img/hero0.webp" width="1200" height="1200" alt="" style="--n:0"><img src="img/hero1.webp" width="1200" height="1200" alt="" style="--n:1"><img src="img/hero2.webp" width="1200" height="1200" alt="" style="--n:2"><img src="img/hero3.webp" width="1200" height="1200" alt="" style="--n:3">
-    </div>
-    <img class="mirror" src="img/hero.webp" width="1200" height="1200" alt="">
-  </div>
-</section>
+<div id="loader" aria-hidden="true"><div class="frame"></div><p class="mono"><span id="pct">0</span></p></div>
 
 <main>
-<section class="wrap" id="skills">
-  <h2 class="in left">Engineered at every layer</h2>
-  <div class="panels">
-    <figure class="in up"><img loading="lazy" src="img/p_front.webp" width="560" height="864" alt="Floating screens showing code and a dashboard"><figcaption><b>Front end</b><span>React, TypeScript, HTML and CSS. Screens that are fast and clear on any device.</span></figcaption></figure>
-    <figure class="in up"><img loading="lazy" src="img/p_back.webp" width="560" height="864" alt="A corridor of servers with blue light trails"><figcaption><b>Back end</b><span>Node.js, Python, C# and PHP. The logic that keeps an app running.</span></figcaption></figure>
-    <figure class="in up"><img loading="lazy" src="img/p_data.webp" width="560" height="864" alt="Stacked discs with pink and blue light rings"><figcaption><b>Databases</b><span>MySQL and MongoDB. Data that is well organised and quick to find.</span></figcaption></figure>
-    <figure class="in up"><img loading="lazy" src="img/p_api.webp" width="560" height="864" alt="Orange and blue glowing cables meeting at one point"><figcaption><b>APIs and AI</b><span>FastAPI, Flask and scikit-learn. Connections between systems, and models that predict.</span></figcaption></figure>
+<section class="hero" id="top">
+  <div class="stage">
+    <img class="portrait" src="img/hero.webp" width="2000" height="1250" alt="Studio portrait of a character in a black shirt with a retro computer for a head, wearing glasses with amber lenses">
+    <div class="title">
+      <h1 aria-label="Sasanka Gunasekara, full stack engineer"><span id="name" aria-hidden="true"><i><b>S</b></i><i><b>A</b></i><i><b>S</b></i><i><b>A</b></i><i><b>N</b></i><i><b>K</b></i><i><b>A</b></i></span></h1>
+      <div class="caps mono">
+        <button type="button" class="play"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M16 13l11 7-11 7z"/></svg><span>Play<br>the intro</span></button>
+        <p>Sasanka<br>Gunasekara</p><p>Full stack<br>engineer</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="stats" aria-label="My toolkit in numbers">
-  <dl class="wrap">
-    <div class="in up"><dt>Programming languages</dt><dd data-to="7">7</dd></div>
-    <div class="in up"><dt>Frameworks and runtimes</dt><dd data-to="5">5</dd></div>
-    <div class="in up"><dt>Databases</dt><dd data-to="2">2</dd></div>
-    <div class="in up"><dt>Engineer for all of it</dt><dd data-to="1">1</dd></div>
-  </dl>
+<section class="build" id="build">
+  <div class="side">
+    <p class="year">0<span>to</span>443</p>
+    <h2>Interface<br>Server<br>Database<br>Live</h2>
+    <p class="mono dot">The build</p>
+    <p class="mono text">Every layer of a web app listens on its own port. These are the ones I work on, from the first screen to the moment it goes live.</p>
+    <p class="mono text">Choose a picture to open that layer.</p>
+  </div>
+  <ol class="grid" id="grid">
+      <li class="shot s1"><button type="button" data-i="0" aria-label="Port 3000, Interface. Open"><span class="pic"><img loading="lazy" src="img/p3000.webp" width="880" height="1320" alt="A dark laptop on an amber set, its screen showing a finished build"></span><span class="num">3000<small>Port</small></span></button><p class="cap"><b>Interface</b><span>React, TypeScript, CSS</span></p></li>
+      <li class="shot s2"><button type="button" data-i="1" aria-label="Port 5000, Server. Open"><span class="pic"><img loading="lazy" src="img/p5000.webp" width="880" height="1320" alt="A tall black tower of servers with rows of amber lights"></span><span class="num">5000<small>Port</small></span></button><p class="cap"><b>Server</b><span>Node.js, Flask, C# .NET</span></p></li>
+      <li class="shot s3"><button type="button" data-i="2" aria-label="Port 8000, API. Open"><span class="pic"><img loading="lazy" src="img/p8000.webp" width="880" height="1320" alt="Dark cables with one orange line, plugged into a patch panel"></span><span class="num">8000<small>Port</small></span></button><p class="cap"><b>API</b><span>FastAPI, REST, Python</span></p></li>
+      <li class="shot s4"><button type="button" data-i="3" aria-label="Port 3306, Tables. Open"><span class="pic"><img loading="lazy" src="img/p3306.webp" width="880" height="1320" alt="A black stack of discs with one glowing band, on a red set"></span><span class="num">3306<small>Port</small></span></button><p class="cap"><b>Tables</b><span>MySQL, SQL</span></p></li>
+      <li class="shot s5"><button type="button" data-i="4" aria-label="Port 27017, Documents. Open"><span class="pic"><img loading="lazy" src="img/p27017.webp" width="880" height="1320" alt="White sheets of paper spiralling through a grey studio"></span><span class="num">27017<small>Port</small></span></button><p class="cap"><b>Documents</b><span>MongoDB</span></p></li>
+      <li class="shot s6"><button type="button" data-i="5" aria-label="Port 443, Live. Open"><span class="pic"><img loading="lazy" src="img/p443.webp" width="880" height="1320" alt="A figure with a computer for a head in front of a bright doorway"></span><span class="num">443<small>Port</small></span></button><p class="cap"><b>Live</b><span>Git, GitHub Actions, Linux</span></p></li>
+  </ol>
+  <button type="button" id="mode" class="mono" aria-pressed="false"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h12M28 1l5 5-5 5M33 6H21"/></svg><span>Expand</span></button>
 </section>
 
-<section class="show">
-  <h2 class="in down">Designed and coded by one person</h2>
-  <p class="ghost" aria-hidden="true">CODE</p>
-  <img class="in right" loading="lazy" src="img/laptop.webp" width="1360" height="960" alt="A silver laptop showing code beside a live dashboard">
-  <a class="more in up" href="#about">How I work</a>
-</section>
-
-<section class="wrap" id="build">
-  <h2 class="in up mid">What I build</h2>
-  <div class="cards">
-    <article class="in up"><div><img loading="lazy" src="img/c_web.webp" width="800" height="608" alt=""></div><h3>Web apps</h3><p>Complete apps and dashboards that people enjoy using.</p><a class="more" href="#contact">Start one</a></article>
-    <article class="in up"><div><img loading="lazy" src="img/c_api.webp" width="800" height="608" alt=""></div><h3>APIs and servers</h3><p>Reliable services that connect your apps and data.</p><a class="more" href="#contact">Start one</a></article>
-    <article class="in up"><div><img loading="lazy" src="img/c_data.webp" width="800" height="608" alt=""></div><h3>Data systems</h3><p>Databases designed to stay tidy and fast as you grow.</p><a class="more" href="#contact">Start one</a></article>
+<section class="about" id="about">
+  <div class="echo"><img src="img/about.webp" width="720" height="1080" alt="The same character facing the camera in a dark studio" loading=lazy><img src="img/about.webp" width="720" height="1080" alt="" loading=lazy><img src="img/about.webp" width="720" height="1080" alt="" loading=lazy><img src="img/about.webp" width="720" height="1080" alt="" loading=lazy></div>
+  <div class="story">
+    <h2 class="mono">Engineer / designer</h2>
+    <p class="lines">I’m a software engineering undergraduate who likes owning the whole product, from the first sketch of a screen to the query behind it.</p>
+    <p class="lines">I start with what a person needs to see. Then I plan the data, write the API that joins the two, and build the interface on top. Working on every layer means there are fewer gaps between them.</p>
+    <p class="lines">I also train models in Python that find patterns in data and explain their answer. I test as I go, and let automatic checks watch every change.</p>
+  </div>
+  <div class="focus">
+    <h2 class="mono">Core focus</h2>
+    <p class="lines">Web apps that look considered, respond fast and keep working when nobody is watching.</p>
+    <dl class="mono">
+      <div><dt>Front</dt><dd>React<br>TypeScript<br>JavaScript<br>HTML and CSS<br>UI/UX design</dd></div>
+      <div><dt>Back</dt><dd>Node.js<br>Python<br>FastAPI<br>Flask<br>C# .NET<br>PHP</dd></div>
+      <div><dt>Data</dt><dd>MySQL<br>MongoDB<br>scikit-learn</dd></div>
+      <div><dt>Also</dt><dd>Java<br>C++<br>Git<br>Linux</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="split" id="about">
-  <div class="text">
-    <h2 class="in left">Code that connects</h2>
-    <p class="in left">I’m a software engineering undergraduate who likes owning the whole product. I sketch the interface first, plan the data behind it, then write the API that joins them.</p>
-    <p class="in left">Working on every layer means fewer gaps between them. I test as I go, and automate checks so each change ships safely.</p>
-    <a class="cta in left" href="https://github.com/demonredox-arch"><span>See my GitHub</span></a>
-  </div>
-  <img class="in right" loading="lazy" src="img/split.webp" width="1040" height="1200" alt="A server glowing in a neon pink and violet data centre">
-</section>
-
-<section class="tools" id="tools">
-  <h2 class="in up">Tools I work with</h2>
-  <div class="belt"><ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>Flask</li><li>C# .NET</li><li>Java</li><li>C++</li><li>PHP</li><li>MySQL</li><li>MongoDB</li><li>Git</li><li>Linux</li></ul></div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="card in left">
-    <h2>Let’s build your next app</h2>
-    <p>Have a product, an API or a rough idea? I’d like to hear about it.</p>
+<section class="end" id="contact">
+  <h2 id="end" aria-label="Talk to me"><span><i><b>T</b></i><i><b>A</b></i><i><b>L</b></i><i><b>K</b></i></span> <span><i><b>T</b></i><i><b>O</b></i></span> <span><i><b>M</b></i><i><b>E</b></i></span></h2>
+  <div class="mono cols">
+    <p>Have a product, an API<br>or a rough idea?</p>
+    <p>Get in touch<br><a class="tag" href="https://github.com/demonredox-arch">GitHub</a></p>
     <!-- Add your own details, then remove these comment marks:
-    <p><a href="mailto:you@example.com">you@example.com</a></p>
-    <p><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></p>
+    <p>Email<br><a class="tag" href="mailto:you@example.com">you@example.com</a></p>
+    <p>LinkedIn<br><a class="tag" href="https://www.linkedin.com/in/your-name">your-name</a></p>
     -->
-    <a class="cta" href="https://github.com/demonredox-arch"><span>Find me on GitHub</span></a>
+    <p>© 2026<br>Sasanka Gunasekara</p>
+    <p><button type="button" class="motion">Turn animations off</button><br><a href="#top">Back to top</a></p>
   </div>
 </section>
 </main>
 
-<footer class="wrap">
-  <a class="logo big" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.500h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>Sasanka</a>
-  <nav aria-label="Footer"><a href="#top">Home</a><a href="#skills">Skills</a><a href="#build">What I build</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
-  <p>© 2026 Sasanka Gunasekara <button class="motion" type="button">Turn animations off</button></p>
-</footer>
-<script src="motion.js?v=3"></script>
+<dialog id="menu" aria-label="Menu">
+  <div class="echo"><img src="img/menu.webp" width="1040" height="1152" alt="The character in profile, facing the menu" loading=lazy><img src="img/menu.webp" width="1040" height="1152" alt="" loading=lazy><img src="img/menu.webp" width="1040" height="1152" alt="" loading=lazy><img src="img/menu.webp" width="1040" height="1152" alt="" loading=lazy></div>
+  <div class="panel">
+    <svg viewBox="0 0 44 32" aria-hidden="true"><path d="M12 0h32l-5 7H7zM7 12.5h32l-5 7H2zM2 25h32l-5 7H0z"/></svg>
+    <nav aria-label="Main"><a href="#top">Home</a><a href="#build">The build</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="mono foot"><p>Follow</p><p><a href="https://github.com/demonredox-arch">GitHub</a></p><p>Get in touch</p><p><a class="tag" href="#contact">Contact</a></p></div>
+  </div>
+  <button type="button" class="mono close">Close</button>
+</dialog>
+
+<dialog id="zoom" aria-label="Layer details">
+  <div class="slides">
+    <article data-i="0"><img loading="lazy" src="img/p3000.webp" width="880" height="1320" alt="A dark laptop on an amber set, its screen showing a finished build"><p class="big" aria-hidden="true">3000</p><div><h3>Interface</h3><p>Where people meet the product. I design the screen first, then build it so it is clear before it is clever.</p><p class="mono">React, TypeScript, CSS</p></div></article>
+    <article data-i="1"><img loading="lazy" src="img/p5000.webp" width="880" height="1320" alt="A tall black tower of servers with rows of amber lights"><p class="big" aria-hidden="true">5000</p><div><h3>Server</h3><p>The rules, the checks and the work nobody sees. When this layer is right, everything above it feels simple.</p><p class="mono">Node.js, Flask, C# .NET</p></div></article>
+    <article data-i="2"><img loading="lazy" src="img/p8000.webp" width="880" height="1320" alt="Dark cables with one orange line, plugged into a patch panel"><p class="big" aria-hidden="true">8000</p><div><h3>API</h3><p>One clean door between every screen and every service. Small requests, clear answers, no surprises.</p><p class="mono">FastAPI, REST, Python</p></div></article>
+    <article data-i="3"><img loading="lazy" src="img/p3306.webp" width="880" height="1320" alt="A black stack of discs with one glowing band, on a red set"><p class="big" aria-hidden="true">3306</p><div><h3>Tables</h3><p>Data with structure. I plan it before I write code, so it stays correct and quick to search.</p><p class="mono">MySQL, SQL</p></div></article>
+    <article data-i="4"><img loading="lazy" src="img/p27017.webp" width="880" height="1320" alt="White sheets of paper spiralling through a grey studio"><p class="big" aria-hidden="true">27017</p><div><h3>Documents</h3><p>Records that bend as the product changes shape. Useful when the idea is still moving.</p><p class="mono">MongoDB</p></div></article>
+    <article data-i="5"><img loading="lazy" src="img/p443.webp" width="880" height="1320" alt="A figure with a computer for a head in front of a bright doorway"><p class="big" aria-hidden="true">443</p><div><h3>Live</h3><p>The door opens and real people walk in. Tests run on every change, so shipping stays calm.</p><p class="mono">Git, GitHub Actions, Linux</p></div></article>
+  </div>
+  <button type="button" class="mono close">Close</button>
+  <div class="mono steps"><button type="button" data-go="-1">Previous</button><span id="where">1 / 6</span><button type="button" data-go="1">Next</button></div>
+</dialog>
+<script src="app.js?v=5"></script>
 </body>
 </html>
