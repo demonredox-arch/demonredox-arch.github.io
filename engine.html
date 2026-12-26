@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engine health monitor, by Sasanka Gunasekara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An AI model and dashboard that estimate how many flights a jet engine has left.">
+<meta property="og:title" content="Engine health monitor">
+<meta property="og:description" content="Aviation, AI, full-stack development and UI/UX design.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case">
+<header class="top"><a href="index.html">Sasanka Gunasekara</a><a href="index.html#projects">All projects</a></header>
+<main>
+<section id="engine">
+  <div class="lead">
+    <h1>Predicting how many flights a jet engine has left</h1>
+    <p>Engine health monitor reads engine sensors, estimates the flights left before failure, and helps decide whether to repair now or wait. Replay a test engine below. The model sees only the flights up to the one you choose.</p>
+  </div>
+
+  <div class="replay">
+    <div class="bar">
+      <fieldset><legend>Test engine</legend><div id="picks"></div></fieldset>
+      <button class="btn dark" id="play" type="button">Play</button>
+    </div>
+    <p class="read" id="read" aria-live="off"></p>
+    <svg id="plot" role="img" aria-label="Predicted flights left, with its likely range, for each flight of the chosen engine"></svg>
+    <label class="scrub"><span>Flight</span><input id="scrub" type="range" min="0" value="0"></label>
+    <p class="keys"><span><i class="k1"></i>Prediction</span><span><i class="k2"></i>Likely range</span><label><input type="checkbox" id="truth" checked><i class="k3"></i>True answer</label></p>
+    <p class="small" id="note"></p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>How well it works</h2>
+      <p>I tested on the 100 engines in NASA’s C-MAPSS FD001 test set. RMSE is the typical error in flights, so lower is better.</p>
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">RMSE</th><th scope="col">NASA score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Always guess the average</th><td>41.9</td><td>33,354</td></tr>
+          <tr><th scope="row">Linear regression</th><td>15.4</td><td>363</td></tr>
+          <tr><th scope="row">Gradient boosting</th><td>15.8</td><td>462</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>What the numbers show</h2>
+      <p>The simple linear model scored slightly better than gradient boosting. The boosted model adds a low and high estimate, which the repair-or-wait decision depends on.</p>
+      <p>That range held the true answer for 71 of the 100 engines. The target is 80, so the range is still too confident.</p>
+    </div>
+  </div>
+
+  <figure class="shot">
+    <a href="engine-health/index.html"><img src="img/overview.webp" width="1440" height="1000" alt="Engine health dashboard with a cutaway jet engine, eight sensor readings, flights left, failure chance and maintenance tasks"></a>
+    <figcaption><span>The dashboard runs in your browser. Press Play, or create a fault and watch the alerts.</span><a class="btn dark" href="engine-health/index.html">Open the live dashboard</a></figcaption>
+  </figure>
+
+  <h2>From sensor to decision</h2>
+  <ol class="chain">
+    <li><b>Read</b>An ESP32 sketch samples vibration and pressure and sends them over USB. Without the rig, a simulator fills in.</li>
+    <li><b>Predict</b>Python and scikit-learn turn 10 and 30-flight trends into low, middle and high estimates.</li>
+    <li><b>Serve</b>FastAPI sends each prediction with the sensors that caused it.</li>
+    <li><b>Decide</b>A React dashboard compares the cost of repairing now with the expected cost of waiting.</li>
+  </ol>
+
+  <div class="pair">
+    <figure><img loading="lazy" src="img/ai.webp" width="1440" height="1000" alt="AI page showing the prediction chart, the reasons and the model comparison"><figcaption>The AI page shows which sensors pulled the prediction down.</figcaption></figure>
+    <figure><img loading="lazy" src="img/cost.webp" width="1440" height="1000" alt="Cost page comparing fixing now with waiting"><figcaption>The cost page turns the range into a repair decision.</figcaption></figure>
+  </div>
+  <p class="small">C-MAPSS is simulated engine data published by NASA. The dashboard’s vibration, oil and electrical readings are simulated too, and its costs and limits are examples. It is a student project, not a certified maintenance tool.</p>
+</section>
+
+</main>
+<footer><p><a class="btn" href="index.html#contact">Contact me</a></p></footer>
+<script src="flights.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>
